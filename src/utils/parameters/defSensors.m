@@ -9,10 +9,10 @@ imu.Cbimu = eulToRotm(Eul_bimu); %Rotation matrix from the sensor frame to body 
 imu.Cimub = imu.Cbimu';
 
 %for running in sim
-% imu.Cbimu_meas = eye(3); 
-imu.Cbimu_meas = [0.9999 0 -0.016;...
-     0.016 0.0309 0.9994;...
-     0.0005 -0.9995 0.0309]';
+imu.Cbimu_meas = eye(3); 
+imu.Cbimu_meas = [1 0 -0.0074;...
+     0.0074 0.041 0.9991;...
+     0.0003 -0.9992 0.0410]';
 
 
 

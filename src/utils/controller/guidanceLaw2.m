@@ -1,4 +1,4 @@
-function [qib_int_u, Rb_error, action_id_out, idle_wp_out, Rb_u, debug] = guidanceLaw2(X, X_u, Ri_e_tol, Eul_e_tol, cmd, new_cmd_flag, overwrite_state_error_flag, Rb_error_inject, overwrite_state_setpoint_flag, Rb_sp_inject)
+function [qib_int_u, Rb_error, action_id_out, idle_wp_out, Rb_u, integrator_reset, debug] = guidanceLaw2(X, X_u, Ri_e_tol, Eul_e_tol, cmd, new_cmd_flag, overwrite_state_error_flag, Rb_error_inject, overwrite_state_setpoint_flag, Rb_sp_inject)
 %{
 This function's purpose is to break up turning and driving operations for
 certain command types to give Manny two behaviors that are consistent for
@@ -47,7 +47,7 @@ if we drift. For pitch and roll, always use zero. For yaw, start with our
 current yaw, but overwrite it if we need to drive to a far away waypoint
 with the yaw required to point there. 
 %}
-debug = 0;
+debug = cmd.cmd_id;
 
 % Action IDs
 TURNING = 0;
@@ -81,6 +81,9 @@ if(new_cmd_flag)
     idle_wp_latch = false;
     turning_wp_latch = false; % Prevent holding old turn position on new cmd
     idle_wp(4:6) = [0; 0; X.Eul(3)];
+    integrator_reset = true;
+else
+    integrator_reset = false;
 end
 
 if(any(~cmd.wp_mask(1:3)))
@@ -141,7 +144,7 @@ if(hypot(Ri_error(1), Ri_error(2)) <= Ri_e_tol)
     Rb_error = X_u.Rb - X.Rb;
     idle_wp_out = idle_wp;
     action_id_out = SETTLING;
-    turning_wp_latch = false; 
+    % turning_wp_latch = false; 
     return
 end
 %if we are far from the waypoint and not facing it, correct yaw first
@@ -153,6 +156,7 @@ if(abs(yaw_error) > Eul_e_tol)
         turning_wp_Ri = X.Ri;
         turning_wp_latch = true;
         idle_wp(6) = yaw_u; %let this number be overwritten without touching idle_wp_latch
+        integrator_reset = true;
     end
     Rb_u = X.Cbi*turning_wp_Ri; %calculate body frame wp from turning wp
     Rb_error = Rb_u - X.Rb;

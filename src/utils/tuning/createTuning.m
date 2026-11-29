@@ -8,10 +8,10 @@ T.ff_force_max = 2*sqrt(2)*max_thruster_force;
 
 %tolerance for mode switching in the guidance law
 T.Ri_e_tol = 0.2; %only leave this large for testing sliding maneuvers
-T.Eul_e_tol = 5*pi/180; %If I make this too small the controller bounces a lot on edges. As low as 10 works
+T.Eul_e_tol = 20*pi/180; %If I make this too small the controller bounces a lot on edges. As low as 10 works
 
 %Controller gains for position --> velocity
-T.Rb_PID.Kp = [1;1;1]; T.Rb_PID.Ki = [0;0;0]; T.Rb_PID.Kd = [.5;.5;.5];
+T.Rb_PID.Kp = [1;1;1]; T.Rb_PID.Ki = [0;0;0]; T.Rb_PID.Kd = [0;0;0];
 T.Rb_PID.N = 100; %filter coefficient for the derivative term
 T.Rb_PID.output_sat = 1.5; %PID saturation point for velocity output
 T.Rb_PID.int_sat = 1.5; %integral term saturation limit
@@ -24,7 +24,7 @@ T.dRb_PID.int_sat = 85; %integral term saturation limit
 
 %Controller gains for quaternion --> angular velocity [roll, pitch, yaw,
 %scalar]
-T.qib_PID.Kp = [2;2;2;2]; T.qib_PID.Ki = [0;0;0;0]; T.qib_PID.Kd = [5;5;5;5];
+T.qib_PID.Kp = [.5;.5;.5;.5]; T.qib_PID.Ki = [0;0;0;0]; T.qib_PID.Kd = [0;0;0;0];
 T.qib_PID.N = 100; %filter coefficient for the derivative term (unused)
 T.qib_PID.output_sat = 1.5; %PID saturation point for velocity output (%to do, vectorize)
 T.qib_PID.int_sat = 1.5; %integral term saturation limit

@@ -23,9 +23,11 @@ switch char(cmd_status')
     case 'SUCC'
         enable = true;
         result_msg.state = SUCCESS;
+        "Success"
     case 'FAIL'
         enable = true;
         result_msg.state = FAILURE;
+        "Fail"
     case 'RUNN'
         enable = false;
         result_msg.state = FAILURE;
