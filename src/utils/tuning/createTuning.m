@@ -7,8 +7,8 @@ max_thruster_force = 30;
 T.ff_force_max = 2*sqrt(2)*max_thruster_force;
 
 %tolerance for mode switching in the guidance law
-T.Ri_e_tol = 0.2; %only leave this large for testing sliding maneuvers
-T.Eul_e_tol = 20*pi/180; %If I make this too small the controller bounces a lot on edges. As low as 10 works
+T.Ri_e_tol = 0.5; %transition into settling
+T.Eul_e_tol = 10*pi/180; %transition into turning
 
 %Controller gains for position --> velocity
 T.Rb_PID.Kp = [1;1;1]; T.Rb_PID.Ki = [0;0;0]; T.Rb_PID.Kd = [0;0;0];

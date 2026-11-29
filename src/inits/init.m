@@ -61,9 +61,9 @@ this is running`bdclose('all')` then resetting your model.
 %}
 
 %overrides for common settings
-S.tspan = 300;
+S.tspan = 60;
 
-model_name = "Full_Controller_HIL";
+model_name = "Matlab_Controller_SIM";
 
 %mission file import
 mission_file_name = "mission_file.txt"; 
@@ -143,7 +143,7 @@ end
 % Enter the names of all the plots as a comma separated cell array
 plot_names = {"X","mission flags", "joystick flags", "Eul control", "Ri control",...
     "dRb control", "wb control", "pwm_ctrl", "FT_list", "FT_list cmds",...
-    "force_moment_cmd","thrusters"}; % Refer to setup_plots.m to see the valid plot names
+    "force_moment_cmd","thrusters", "cmd_status"}; % Refer to setup_plots.m to see the valid plot names
 plotAllOutputs(plots,results,plot_names);
 
 %% Gif
