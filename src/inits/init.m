@@ -61,7 +61,7 @@ this is running`bdclose('all')` then resetting your model.
 %}
 
 %overrides for common settings
-S.tspan = 60;
+S.tspan = 20;
 
 model_name = "Matlab_Controller_SIM";
 
@@ -147,11 +147,11 @@ plot_names = {"X","mission flags", "joystick flags", "Eul control", "Ri control"
 plotAllOutputs(plots,results,plot_names);
 
 %% Gif
-% make_gif = true;
-% make_video = false;
-% mannyGifTool(results,prj_path_list.prior_run_path,'test',Margin=1,...
-%     View='iso', MakeGif=make_gif, MakeVideo=make_video,...
-%     DynamicCameraMotion=false) %valid views are iso, top, north, east, bottom
+make_gif = true;
+make_video = false;
+mannyGifTool(results,prj_path_list.prior_run_path,'test',Margin=1,...
+    View='iso', MakeGif=make_gif, MakeVideo=make_video,...
+    DynamicCameraMotion=false) %valid views are iso, top, north, east, bottom
 
 fprintf("Done.\n\n")
 

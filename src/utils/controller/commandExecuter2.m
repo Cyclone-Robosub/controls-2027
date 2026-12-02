@@ -36,9 +36,6 @@ prior_action_id = action_id;
 if(new_cmd_reset)
     hold_timer_start_time = t;
     prior_action_id = 0;
-    fprintf("New command reset received!");
-    char(cmd.cmd_id)
-    char(cmd.trick_id)
 end
 
 
@@ -107,10 +104,6 @@ switch char(cmd.cmd_id) %case must match exactly with importMission.m
 
 end %switch
 
-if(isequal(cmd_status,int8('FAIL')))
-    char(cmd.cmd_id)
-    char(cmd.trick_id)
-end
 
 %configure outputs for debugging
 hold_timer_out = hold_timer;

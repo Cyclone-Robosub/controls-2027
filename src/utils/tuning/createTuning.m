@@ -7,11 +7,11 @@ max_thruster_force = 30;
 T.ff_force_max = 2*sqrt(2)*max_thruster_force;
 
 %tolerance for mode switching in the guidance law
-T.Ri_e_tol = 0.5; %transition into settling
-T.Eul_e_tol = 10*pi/180; %transition into turning
+T.Ri_e_tol = 0.2; %transition into settling
+T.Eul_e_tol = 5*pi/180; %transition into turning
 
 %Controller gains for position --> velocity
-T.Rb_PID.Kp = [1;1;1]; T.Rb_PID.Ki = [0;0;0]; T.Rb_PID.Kd = [0;0;0];
+T.Rb_PID.Kp = [1;1;1]; T.Rb_PID.Ki = [0;0;0]; T.Rb_PID.Kd = [0.5;0.5;0.5];
 T.Rb_PID.N = 100; %filter coefficient for the derivative term
 T.Rb_PID.output_sat = 1.5; %PID saturation point for velocity output
 T.Rb_PID.int_sat = 1.5; %integral term saturation limit
@@ -24,13 +24,12 @@ T.dRb_PID.int_sat = 85; %integral term saturation limit
 
 %Controller gains for quaternion --> angular velocity [roll, pitch, yaw,
 %scalar]
-T.qib_PID.Kp = [.5;.5;.5;.5]; T.qib_PID.Ki = [0;0;0;0]; T.qib_PID.Kd = [0;0;0;0];
+T.qib_PID.Kp = [2;2;2;2]; T.qib_PID.Ki = [0;0;0;0]; T.qib_PID.Kd = [5;5;5;5]; 
 T.qib_PID.N = 100; %filter coefficient for the derivative term (unused)
-T.qib_PID.output_sat = 1.5; %PID saturation point for velocity output (%to do, vectorize)
+T.qib_PID.output_sat = 1.5; %PID saturation point for velocity output
 T.qib_PID.int_sat = 1.5; %integral term saturation limit
 
 %Controller gains for angular velocity --> torque 
-% T.wb_PID.Kp = [1;5;5]; T.wb_PID.Ki = [1;5;5]; T.wb_PID.Kd = [0;0;0];
 T.wb_PID.Kp = [1;5;5]; T.wb_PID.Ki = [20;20;30]; T.wb_PID.Kd = [0;0;0];
 T.wb_PID.N = 100; %filter coefficient for the derivative term
 T.wb_PID.output_sat = 25; %PID saturation point for velocity output
@@ -50,4 +49,5 @@ T.B0_ekf = zeros(3,1);
 % Joy stick input to error
 T.js_wb_scale = [2 1 2; 1 1 3]; % positive and negative tuning values
 T.js_dRb_scale = [2 1 2; 1 1 3];% idea was in case of hardware depreciation 
+
 end

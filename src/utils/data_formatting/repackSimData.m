@@ -10,7 +10,6 @@ Don't run this on a folder already containing a results structure.
 %}
 
 
-
 files = dir(fullfile(path, '*.mat'));
 results_found = false;
 
@@ -40,7 +39,7 @@ if(~results_found)
         end
     
         %delete the file now that it is in the results structure
-        % delete(fullfile(path, fname));
+        delete(fullfile(path, fname));
     
     end
     
