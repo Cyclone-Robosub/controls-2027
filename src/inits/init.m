@@ -61,7 +61,7 @@ this is running`bdclose('all')` then resetting your model.
 %}
 
 %overrides for common settings
-S.tspan = 360;
+S.tspan = 60;
 
 model_name = "Matlab_Controller_SIM";
 
@@ -73,7 +73,7 @@ mission = importMission(mission_file_path, max_commands_in_mission);
 
 %% Data
 %if true, data is deleted from file system but saved in the workspace for post processing
-delete_data_flag = false; 
+delete_data_flag = true; 
 prj_path_list.prior_run_path = configureToFileBlocks(model_name, prj_path_list.data_path); 
 
 
@@ -143,7 +143,7 @@ end
 % Enter the names of all the plots as a comma separated cell array
 plot_names = {"X","mission flags", "joystick flags", "Eul control", "Ri control",...
     "dRb control", "wb control", "pwm_ctrl", "FT_list", "FT_list cmds",...
-    "force_moment_cmd","thrusters"}; % Refer to setup_plots.m to see the valid plot names
+    "force_moment_cmd","thrusters", "cmd_status"}; % Refer to setup_plots.m to see the valid plot names
 plotAllOutputs(plots,results,plot_names);
 
 %% Gif

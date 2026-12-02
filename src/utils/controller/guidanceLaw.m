@@ -1,21 +1,40 @@
-function [qib_int_u, Rb_error, action_id_out, driving_yaw_target, Rb_u,debug] = guidanceLaw(X, X_u, Ri_e_tol, Eul_e_tol, cmd, overwrite_state_error_flag, Rb_error_inject, overwrite_state_setpoint_flag, Rb_sp_inject)
+function [qib_int_u, Rb_error, action_id_out, idle_wp, Rb_u, debug] = guidanceLaw(X, X_u, Ri_e_tol, Eul_e_tol, cmd, overwrite_state_error_flag, Rb_error_inject, overwrite_state_setpoint_flag, Rb_sp_inject)
 %{
-This function breaks down the state X and target state Xu into body-centric
-commands. An inertial position and attitude error is manipulated so that
-the controller 1) points the vehicle toward the target, 2) drives towards
-the target, and 3) aligns at the commanded attitude once at the target.
+This function's purpose is to break up turning and driving operations for
+certain command types to give Manny two behaviors that are consistent for
+all drive-to-waypoint type commands. 
+1. If the waypoint is far away, turn to face the waypoint first, then drive
+straight towards it. Once near the waypoint, settle to the commanded
+heading.
+2. If attitude error grows too large, stop driving and correct the attitude
+before proceeding. 
 
 Inputs:
-X - state vector of type X_bus where qib is expressed in
-the [vector; scalar] convention. 
-Xu - target state vector of type X_bus, overwrite_state_sp_flag, Rb_sp_inject
+    X - the current robot state in X_bus format
+    X_u - the desired robot state in X_bus format
+    Ri_e_tol - the tolerance used to determine if an intermediate heading
+    is necessary.
+    Eul_e_tol - the tolerance used to determine if the heading is good
+    enough to drive
+    cmd - the command in cmd_bus format, used to only let the guidance law
+    act in certain modes
+    overwrite_state_error_flag - flag used for injecting state errors
+    Rb_error_inject - the inject for position error in the body frame
+    overwrite_state_setpoint_flag - flag used for injection state setpoints
+    Rb_sp_inject - the inject for position setpoint in the body frame
 
 Outputs:
-qib_int_u - an intermediate target quaternion to point the vehicle at the
-target if Ri - Ri_u is large. If the position error is small, qib_int_u
-returns qib_u.
-action_id - what the controller is currently trying to do (1 = point to wp, 2 =
-drive to wp)
+    qib_int_u - the intermediate quaternion waypoint for quat pids
+    Rb_error - the position error for position pids
+    action_id_out - ID of whether Manny is turning, driving, or settling,
+    or bypassing the guidance law
+    driving
+    idle_wp - the idle waypoint for the upstream command executor, if one
+    is required
+    Rb_u - the current position waypoint in the body frame
+    Rb_error - the current position error
+    debug - a variable for debugging that can be assigned to whatever is
+    convenient
 
 %}
 debug = 0;

@@ -41,7 +41,7 @@ plots{end+1} = TimePlot("All FT_lists",["FT_cmd_list_FB","FT_cmd_list_pos","FT_c
 
 plots{end+1} = TimePlot("X",["X_Ri", "X_dRb", "X_Eul", "X_wb"],[2,2],{[1,2,3],[7,8,9],[4,5,6],[10,11,12]},["Position (m)","Angle (rad)","Velocity (m/s)","Angular Velocity (rad/s)"],"Time (s)",["World Frame Position", "Euler Angles","Body Frame Velocity","Angular Velocity"],"Simulated States",{["Rix", "Riy", "Riz"],["Roll", "Pitch", "Yaw"],["dRbx", "dRby", "dRbz"],["wbx","wby","wbz"]});
 
-plots{end+1} = TimePlot("cmd_status",["mission_idx", "cmd_status", "hold_timer", "cmd_hold_time", "action_id"],[4 1],{[1],[2],[3,4],[5]},["Index", "Status", "Time (s)","ID"],"Time (s)",["Index in Mission File","Status (1 = Success, 2 = Fail, 3 = Running)","Hold Timer","Action ID (1 = Turn, 2 = Drive, 3 = Settle)"],"Active Command Info",{"","",["Timer","Target Hold Time"],""});
+plots{end+1} = TimePlot("cmd_status",["mission_idx", "cmd_status", "hold_timer", "cmd_hold_time", "action_id"],[4 1],{[1],[2],[3,4],[5]},["Index", "Status", "Time (s)","ID"],"Time (s)",["Index in Mission File","Status (1 = Success, 2 = Fail, 3 = Running)","Hold Timer","Action ID (0 = Turn, 1 = Drive, 2 = Settle, 3 = Bypass)"],"Active Command Info",{"","",["Timer","Target Hold Time"],""});
 
 plots{end+1} = TimePlot("idle_wp","idle_wp",[2,1],{[1,2,3],[4,5,6]},["Position (m)", "Angle (rad)"],"Time (s)",["Position Target", "Angle Target"],"Intermediate Waypoint",{["xi", "yi", "zi"],["roll", "pitch", "yaw"]});
 
