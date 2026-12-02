@@ -38,6 +38,8 @@ addParameter(p,'DynamicCameraMotion',1) %controls whether the camera tracks Mann
 addParameter(p,'MakeGif',1)
 addParameter(p,'MakeVideo',0)
 addParameter(p,'OpenFolder',1)
+addParameter(p,'StartTime',0)
+addParameter(p,'EndTime',t(end))
 
 %parse
 parse(p,varargin{:});
@@ -49,6 +51,8 @@ DynamicCameraMotion = p.Results.DynamicCameraMotion;
 MakeGif = p.Results.MakeGif;
 MakeVideo = p.Results.MakeVideo;
 OpenFolder = p.Results.OpenFolder;
+StartTime = p.Results.StartTime;
+EndTime = p.Results.EndTime;
 
 if(~MakeGif && ~MakeVideo)
     fprintf("No gif or video created because both flags are false.\n")
@@ -75,12 +79,27 @@ tic
 
 fprintf("Creating media.\n");
 
+
+
+%slice after the start time
+[~, start_idx] = min(abs(t - StartTime));
+Ri = Ri(:,start_idx:end);
+q = q(:,start_idx:end);
+t = t(start_idx:end);
+
+%slice before end time
+[~, end_idx] = min(abs(t - EndTime));
+Ri = Ri(:,1:end_idx);
+q = q(:,1:end_idx);
+t = t(1:end_idx);
+
+t = t - StartTime;
+
 %precompute axis bounds
 if(DynamicCameraMotion)
     bound_matrix = [-Margin+Ri(1,:);Margin+Ri(1,:);-Margin+Ri(2,:);Margin+Ri(2,:);...
         -Margin+Ri(3,:);Margin+Ri(3,:)];
 end
-
 
 %set up the figure
 f = figure('Visible','off','Position',[400 2400 1200 800]);
@@ -123,6 +142,7 @@ frameArray = cell(1,nFrames);  % store frames
 %Start printout percentage
 percent_text = fprintf("Media is 0.00%% Complete");
 q = squeeze(q);
+
 for k = 1:frameskip:length(t)
     %get rotation and position at timestep k
     qibk = q(:,k);
