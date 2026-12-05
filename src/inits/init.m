@@ -37,7 +37,7 @@ P = createParameters();
 %Tuning
 % T = loadTuning();
 T = createTuning();
-% saveTuning(T);
+saveTuning(T, "test");
 
 %Initial Conditions
 % I = loadInits();

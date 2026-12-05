@@ -153,4 +153,9 @@ end
 
 cmd = default_cmd;
 
+%temporary overwrite for position and angle control for debugging
+Rb_error = [0 0 0]';
+Eul_u = X.Eul;
+qib_u = eulToQuat(Eul_u);
+
 end

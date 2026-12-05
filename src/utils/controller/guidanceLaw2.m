@@ -1,4 +1,4 @@
-function [qib_int_u, Rb_error, action_id_out, idle_wp_out, Rb_u, integrator_reset, debug] = guidanceLaw2(X, X_u, Ri_e_tol, Eul_e_tol, cmd, new_cmd_flag, overwrite_state_error_flag, Rb_error_inject, overwrite_state_setpoint_flag, Rb_sp_inject)
+function [qib_int_u, Rb_error, action_id_out, idle_wp_out, Rb_u, integrator_reset, debug] = guidanceLaw2(X, X_u, Ri_e_tol, Eul_e_tol, cmd, new_cmd_flag, t, overwrite_state_error_flag, Rb_error_inject, overwrite_state_setpoint_flag, Rb_sp_inject)
 %{
 This function's purpose is to break up turning and driving operations for
 certain command types to give Manny two behaviors that are consistent for
@@ -56,7 +56,11 @@ SETTLING = 2;
 BYPASS = 3;
 
 % Persistent Vars
-persistent idle_wp_latch idle_wp action_id turning_wp_latch turning_wp_Ri 
+persistent idle_wp_latch idle_wp action_id turning_wp_latch turning_wp_Ri...
+     turning_timer_timeout
+
+%todo - move this to tuning
+turning_hold = 1;
 
 if(isempty(idle_wp_latch))
     idle_wp_latch = false;
@@ -74,6 +78,9 @@ if(isempty(turning_wp_latch))
 end
 if(isempty(turning_wp_Ri))
     turning_wp_Ri = X.Ri;
+end
+if(isempty(turning_timer_timeout))
+    turning_timer_timeout = 0;
 end
 
 %if this is a new cmd, open back up the idle_wp_latch
@@ -148,7 +155,7 @@ if(hypot(Ri_error(1), Ri_error(2)) <= Ri_e_tol)
     return
 end
 %if we are far from the waypoint and not facing it, correct yaw first
-if(abs(yaw_error) > Eul_e_tol)
+if((abs(yaw_error) > Eul_e_tol) || t < turning_timer_timeout)
     Eul_u = [0;0;yaw_u];
     qib_int_u = eulToQuat(Eul_u);
     %create a turning wp to station keep, if we don't already have one
@@ -157,6 +164,11 @@ if(abs(yaw_error) > Eul_e_tol)
         turning_wp_latch = true;
         idle_wp(6) = yaw_u; %let this number be overwritten without touching idle_wp_latch
         integrator_reset = true;
+        turning_timer_timeout = t + turning_hold; 
+    end
+    %if we bounced back after we already started the timer, reset it
+    if((abs(yaw_error) > Eul_e_tol) && t < turning_timer_timeout)
+        turning_timer_timeout = t + turning_hold;
     end
     Rb_u = X.Cbi*turning_wp_Ri; %calculate body frame wp from turning wp
     Rb_error = Rb_u - X.Rb;
