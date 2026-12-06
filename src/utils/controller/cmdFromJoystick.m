@@ -49,6 +49,7 @@ end
 %switch simple joystick mode if the triangle button is pressed
 if(joystick_state.triangle_button)
     simple_mode_ = ~simple_mode_;
+    integrator_reset = true;
 end
 simple_mode = simple_mode_;
 
@@ -134,6 +135,9 @@ if(any(rate_injector_flags))
     integrator_reset = true;
 else
     integrator_reset= false;
+end
+if(joystick_state.triangle_button)
+    integrator_reset = true;
 end
 
 default_cmd.cmd_id = int8('drv_to_world_wp_');

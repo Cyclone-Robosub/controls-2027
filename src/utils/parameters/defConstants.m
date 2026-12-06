@@ -12,7 +12,7 @@ Constants.max_thruster_force = 30;
 Constants.rho = 998; %[kg/m3] at 20 C
 
 %gravity
-Constants.gi = [0;0;-9.806];
+Constants.gi = [0;0;-9.8217];
 
 %refreshes the file path in case clear all was called
 if(~exist('prj_path_list','var')) 

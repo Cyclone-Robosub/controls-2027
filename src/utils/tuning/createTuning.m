@@ -7,14 +7,14 @@ max_thruster_force = 30;
 T.ff_force_max = 2*sqrt(2)*max_thruster_force;
 
 %tolerance for mode switching in the guidance law
-T.Ri_e_tol = 0.2; %transition into settling
-T.Eul_e_tol = 5*pi/180; %transition into turning
+T.Ri_e_tol = 0.25; %transition into settling
+T.Eul_e_tol = 10*pi/180; %transition into turning
 
 %Controller gains for position --> velocity
-T.Rb_PID.Kp = [1;1;1]; T.Rb_PID.Ki = [0;0;0]; T.Rb_PID.Kd = [0.5;0.5;0.5];
+T.Rb_PID.Kp = [0.5;0.5;1]; T.Rb_PID.Ki = [.1;.1;.1]; T.Rb_PID.Kd = [0;0;0];
 T.Rb_PID.N = 100; %filter coefficient for the derivative term
-T.Rb_PID.output_sat = 1.5; %PID saturation point for velocity output
-T.Rb_PID.int_sat = 1.5; %integral term saturation limit
+T.Rb_PID.output_sat = 1; %PID saturation point for velocity output
+T.Rb_PID.int_sat = 1; %integral term saturation limit
 
 %Controller gains for velocity --> force %DRB
 T.dRb_PID.Kp = [60; 60; 100]; T.dRb_PID.Ki = [20; 20; 20]; T.dRb_PID.Kd = [0; 0; 0];
@@ -24,16 +24,16 @@ T.dRb_PID.int_sat = 85; %integral term saturation limit
 
 %Controller gains for quaternion --> angular velocity [roll, pitch, yaw,
 %scalar]
-T.qib_PID.Kp = [2;2;2;2]; T.qib_PID.Ki = [0;0;0;0]; T.qib_PID.Kd = [5;5;5;5]; 
+T.qib_PID.Kp = [2.5; 2.5; 5/4;2.5]; T.qib_PID.Ki = [0;0;0;0]; T.qib_PID.Kd = [1;1;1;1];
 T.qib_PID.N = 100; %filter coefficient for the derivative term (unused)
-T.qib_PID.output_sat = 1.5; %PID saturation point for velocity output
-T.qib_PID.int_sat = 1.5; %integral term saturation limit
+T.qib_PID.output_sat = 2*pi; %PID saturation point for velocity output
+T.qib_PID.int_sat = pi/3; %integral term saturation limit
 
 %Controller gains for angular velocity --> torque 
-T.wb_PID.Kp = [1;5;5]; T.wb_PID.Ki = [20;20;30]; T.wb_PID.Kd = [0;0;0];
+T.wb_PID.Kp = [1;5;5]; T.wb_PID.Ki = [1;5;5]; T.wb_PID.Kd = [0;0;0];
 T.wb_PID.N = 100; %filter coefficient for the derivative term
-T.wb_PID.output_sat = 25; %PID saturation point for velocity output
-T.wb_PID.int_sat = 25; %integral term saturation limit
+T.wb_PID.output_sat = 10; %PID saturation point for velocity output
+T.wb_PID.int_sat = 10; %integral term saturation limit
 
 %pwm cmd clamping
 T.pwm_lower_limit = 1100;

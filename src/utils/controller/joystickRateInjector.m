@@ -41,3 +41,4 @@ end
 %if the overwrite flag is true, use the state from joystick, otherwise PID
 wb_e = wb_e.*(~joystick_rate_overwrite_flags(4:6)) + wb_error_inject.*joystick_rate_overwrite_flags(4:6);
 dRb_e = dRb_e.*(~joystick_rate_overwrite_flags(1:3)) + dRb_error_inject.*joystick_rate_overwrite_flags(1:3);
+
